@@ -2,7 +2,7 @@ const express = require('express');
 const { pool } = require('../db/pool');
 const { requireAuth } = require('../middleware/auth');
 const { breachedSql, activeTicketSql } = require('../lib/sla');
-const { STATUSES, addVisibility } = require('../lib/ticket-queries');
+const { STATUSES, addVisibility } = require('../lib/ticket_queries');
 
 const router = express.Router();
 router.use(requireAuth);

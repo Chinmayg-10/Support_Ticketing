@@ -13,7 +13,7 @@ const {
   loadTicket,
   logEvent,
   findUser,
-} = require('../lib/ticket-queries');
+} = require('../lib/ticket_queries');
 
 const router = express.Router();
 router.use(requireAuth);

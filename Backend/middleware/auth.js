@@ -52,3 +52,8 @@ function signToken(user) {
     expiresIn: process.env.JWT_EXPIRES_IN || '8h',
   });
 }
+module.exports = {
+  requireAuth,
+  requireRole,
+  signToken,
+};

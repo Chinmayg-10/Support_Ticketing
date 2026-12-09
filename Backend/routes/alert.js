@@ -3,7 +3,7 @@ const { pool } = require('../db/pool');
 const { requireAuth } = require('../middleware/auth');
 const { badRequest, parseId } = require('../lib/errors');
 const { alertingSql, activeTicketSql, elapsedMsSql, targetMsSql } = require('../lib/sla');
-const { TICKET_SELECT, serializeTicket, addVisibility, loadTicket } = require('../lib/ticket-queries');
+const { TICKET_SELECT, serializeTicket, addVisibility, loadTicket } = require('../lib/ticket_queries');
 
 const router = express.Router();
 router.use(requireAuth);
