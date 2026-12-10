@@ -1,5 +1,17 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { api, getToken, setToken, setUnauthorizedHandler } from '../api/client.js';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import {
+  api,
+  getToken,
+  setToken,
+  setUnauthorizedHandler,
+} from "../api/client.js";
 
 const AuthContext = createContext(null);
 
@@ -7,10 +19,10 @@ export function AuthProvider({ children }) {
   const [token, setTokenState] = useState(() => getToken());
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(() => Boolean(getToken()));
-  const [sessionMessage, setSessionMessage] = useState('');
+  const [sessionMessage, setSessionMessage] = useState("");
   const [signedOutManually, setSignedOutManually] = useState(false);
 
-  const logout = useCallback((message = '') => {
+  const logout = useCallback((message = "") => {
     setToken(null);
     setTokenState(null);
     setUser(null);
@@ -24,11 +36,12 @@ export function AuthProvider({ children }) {
       return null;
     }
     try {
-      const data = await api('/api/auth/me');
+      const data = await api("/api/auth/me");
       setUser(data.user);
       return data.user;
     } catch (err) {
-      if (err.status === 401) logout('Your session has expired. Please sign in again.');
+      if (err.status === 401)
+        logout("Your session has expired. Please sign in again.");
       return null;
     } finally {
       setLoading(false);
@@ -36,17 +49,23 @@ export function AuthProvider({ children }) {
   }, [logout]);
 
   const login = useCallback(async (email, password) => {
-    const data = await api('/api/auth/login', { method: 'POST', body: { email, password }, auth: false });
+    const data = await api("/api/auth/login", {
+      method: "POST",
+      body: { email, password },
+      auth: false,
+    });
     setToken(data.token);
     setTokenState(data.token);
     setUser(data.user);
-    setSessionMessage('');
+    setSessionMessage("");
     setSignedOutManually(false);
     return data.user;
   }, []);
 
   useEffect(() => {
-    setUnauthorizedHandler(() => logout('Your session has expired. Please sign in again.'));
+    setUnauthorizedHandler(() =>
+      logout("Your session has expired. Please sign in again."),
+    );
     return () => setUnauthorizedHandler(null);
   }, [logout]);
 
@@ -59,14 +78,23 @@ export function AuthProvider({ children }) {
       token,
       user,
       loading,
-      isSupervisor: user?.role === 'supervisor',
+      isSupervisor: user?.role === "supervisor",
       sessionMessage,
       signedOutManually,
       login,
       logout,
       refreshUser,
     }),
-    [token, user, loading, sessionMessage, signedOutManually, login, logout, refreshUser]
+    [
+      token,
+      user,
+      loading,
+      sessionMessage,
+      signedOutManually,
+      login,
+      logout,
+      refreshUser,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -74,6 +102,6 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>');
+  if (!ctx) throw new Error("useAuth must be used inside <AuthProvider>");
   return ctx;
 }
